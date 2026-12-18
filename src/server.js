@@ -1,9 +1,12 @@
+import cors from 'cors';
 import 'dotenv/config';
 import { createApp } from './app.js';
 
-const PORT = Number(process.env.PORT || 4000);
 const { app } = createApp();
-app.get("/", (req,res)=> res.send("API id running"));
+const PORT = process.env.PORT || 3000;
+
+app.use(cors());
+
 app.listen(PORT, () => {
-  console.log(`SchoolMax API server running at http://localhost:${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });
