@@ -121,7 +121,7 @@ export function createAuthRouter(db, jwtSecret, authMiddleware, access) {
    */
   router.post('/register', (req, res) => {
     const name = String(req.body.fullName || req.body.name || '').trim();
-    const email = String(req.body?.email || '').trim().toLowerCase();
+    const email = String(req.body.email || req.body.mail || '').trim().toLowerCase();
     const password = String(req.body?.password || '');
     const admissionNumberRaw = String(req.body?.admissionNumber || '').trim().toUpperCase();
     const gradeLevel = String(req.body?.gradeLevel || 'Grade 9').trim();
