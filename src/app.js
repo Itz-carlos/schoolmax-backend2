@@ -30,8 +30,8 @@ export function createApp(options = {}) {
   const access = createAccessHelpers(db);
 
   const app = express();
-  app.use(cors());
-  app.use(express.json());
+app.use(cors({ origin: "https://schoolmax-frontend.onrender.com", credentials: true }));
+app.use(express.json());
 
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok', service: 'schoolmax-api' });
