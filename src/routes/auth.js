@@ -128,7 +128,7 @@ export function createAuthRouter(db, jwtSecret, authMiddleware, access) {
     const section = String(req.body?.section || 'A').trim();
 
     if (!name || !email || password.length < 6){ 
-      return res.status(400).json({error:'name,valid email,and password(min 6 characters)are required'});
+       return res.status(400).json({
         error: 'Name, valid email, and password (min 6 characters) are required'
       });
     }
