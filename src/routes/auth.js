@@ -120,6 +120,7 @@ export function createAuthRouter(db, jwtSecret, authMiddleware, access) {
    * or creating a new student admission record if no admission record exists yet).
    */
   router.post('/register', (req, res) => {
+    console.log("register keys:", Object.keys(req.body || {}), req.headers['content-type']);
     const name = String(req.body.fullName || req.body.name || '').trim();
     const email = String(req.body.email || req.body.mail || '').trim().toLowerCase();
     const password = String(req.body?.password || '');
