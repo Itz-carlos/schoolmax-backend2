@@ -130,7 +130,7 @@ export function createAuthRouter(db, jwtSecret, authMiddleware, access) {
 
     if (!name || !email || password.length < 6){ 
        return res.status(400).json({
-        error: `DEBUG-v2 name:${name.length} email:${email.length} pw:${password.length}'
+       error: 'DEBUG-v2 name:' + name.length + ' email:' + email.length + ' pw:' + password.length
       });
     }
 
