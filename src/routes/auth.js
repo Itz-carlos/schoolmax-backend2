@@ -130,7 +130,7 @@ export function createAuthRouter(db, jwtSecret, authMiddleware, access) {
 
     if (!name || !email || password.length < 6){ 
        return res.status(400).json({
-        error: 'Name, valid email, and password (min 6 characters) are required'
+        error: `DEBUG-v2 name:${name.length} email:${email.length} pw:${password.length}'
       });
     }
 
